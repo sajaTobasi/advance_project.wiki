@@ -36,6 +36,8 @@ EducationalResources Table connects to the userprofile table by UserID and has t
 
 ***
 # EnviramentAlerts 
+EnviramentAlerts Table connects to the userprofile table by UserID and has the contents of the Alert shown in the table below:
+and when the user changes in data the Alert will Treger
 | AlertID | UserID | Alertmessage | Threshold | Triggered_At|
 |----------|----------|----------|-------------|------------|
 | Int | Int | Text | Float | timestamp |
