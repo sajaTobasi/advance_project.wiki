@@ -182,7 +182,7 @@ router.delete('/:ReportID', (req, res) => {
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/deletebyreportid.jpg)
 
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/dataafterdeleteuser.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/dataafterdelete.jpg)
 
 ***
 ## delete one data by UserID
