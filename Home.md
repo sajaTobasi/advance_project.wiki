@@ -1,7 +1,7 @@
 # Advance project
 ## educationalresourses
 ### insert
-### search
+### ssearch
 ```javascript
 // Retrieve all resources
 router.get('/', (req, res) => {
@@ -24,7 +24,7 @@ router.get('/', (req, res) => {
     });
 });
 
-
+```javascript
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
     pool.getConnection((err, connection) => {
