@@ -1,6 +1,6 @@
-
+#  Create new resource
 ```javascript
-  // Create new resource//
+  
 router.post('/', (req, res) => {
     const { UserID, Title, Category, Content, Link } = req.body;
     const query = 'INSERT INTO EducationalResources (UserID, Title, Category, Content, Link) VALUES (?, ?, ?, ?, ?)';
@@ -27,11 +27,11 @@ router.post('/', (req, res) => {
 
 
 
-
+# Get All Resources
 
 ```javascript
 
-// Get All Resources//
+
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
     pool.getConnection((err, connection) => {
@@ -53,8 +53,9 @@ router.get('/', (req, res) => {
 });
 ```
 ***
+# Get Resource by ID
 ```javascript
-  // Get Resource by ID//
+
 router.get('/:ResourceID', (req, res) => {
     const ResourceID = req.params.ResourceID;
     const query = 'SELECT * FROM EducationalResources WHERE ResourceID = ?';
@@ -78,8 +79,9 @@ router.get('/:ResourceID', (req, res) => {
 });
 ```
 ***
+#  Update Resource by ID
 ```javascript
-// Update Resource by ID
+
 router.put('/:ResourceID', (req, res) => {
     const ResourceID = req.params.ResourceID;
     const { UserID, Title, Category, Content, Link} = req.body;
@@ -105,8 +107,9 @@ router.put('/:ResourceID', (req, res) => {
 });
 ```
 ***
+# Delete Resource by ID
 ```javascript
-  // Delete Resource by ID//
+  
 router.delete('/:ResourceID', (req, res) => {
     const ResourceID = req.params.ResourceID;
     const query = 'DELETE FROM EducationalResources WHERE ResourceID = ?';
