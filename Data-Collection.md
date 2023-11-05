@@ -96,8 +96,11 @@
 ```
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert1.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert2.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update2.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update3.jpg)
 ***
 
@@ -325,7 +328,9 @@
 ```
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/updatedataid.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update1.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update4.jpg)
 ***
 ## Delete data by user-id
@@ -411,7 +416,10 @@
 ```
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete1.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete2.jpg)
+***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete3.jpg)
 ***
