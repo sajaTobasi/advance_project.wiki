@@ -28,7 +28,7 @@ router.get('/search', (req, res) => {
     });
 });
 
-``` ***
+```***
 
 # Search by interest in user profile table
 ```JavaScript
