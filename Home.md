@@ -27,6 +27,7 @@ router.get('/', (req, res) => {
 }
 // Search
 router.get('/', (req, res) => {
+ console.log("This is a code block.");
     const query = 'SELECT * FROM EducationalResources';
     pool.getConnection((err, connection) => {
         if (err) {
