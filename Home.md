@@ -16,6 +16,7 @@ datacollection Table connects to the userprofile table by UserID, which means th
 
 ***
 # SustainabilityScore
+SustainabilityScore Table connects to the userprofile table by UserID,  and it has a TotalPoints (sum of all data in the datacollection table and have the same UserID ) when the user edit, delete, and add the TotalPoints will change
 | UserID | TotalPoints | LastUpdate |
 |----------|----------|----------|
 | Int | Float | timestamp |
