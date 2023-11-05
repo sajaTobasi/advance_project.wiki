@@ -1,13 +1,35 @@
+# CommunityReports
 | ReportID | UserID | ReportType | Description | ReportTime |
 |----------|----------|----------|-------------|------------|
 | Int | Int | Varchar(50) | Text | timestamp |
 
 
+***
+# datacollection
 | data_id | user_id| resource_id | airquality | temperature | humidity | waterquality | biodiversitymetrics | submissiontime | total |
 |----------|----------|----------|-------------|------------|----------|----------|----------|-------------|-----------|
 | Int | Int | Int | Float | Float | Float | Float | Float | timestamp |Float|
 
+***
+# SustainabilityScore
+| ReportID | UserID | ReportType |
+|----------|----------|----------|
+| Int | Float | timestamp |
 
+***
+# EducationalResources
+| ResourceID | UserID | Title | Category | Content| Link | PublicationDate |
+|----------|----------|----------|-------------|------------|----------|----------|
+| Int | Int | Varchar(255)| Varchar(50) | Text | Varchar(255)| timestamp |
 
+***
+# Userprofiles
+| UserID  | Username | Email | Location | Interests | ContributionPoints | SustainabilityScoreID |
+|----------|----------|----------|-------------|------------|----------|----------|
+| Int | Varchar(50) | Varchar(100)| Varchar(100) | Varchar(255) | Int| Int |
 
-
+***
+# EnviramentAlerts 
+| AlertID | UserID | Alertmessage | Threshold | Triggered_At|
+|----------|----------|----------|-------------|------------|
+| Int | Int | Text | Float | timestamp |
