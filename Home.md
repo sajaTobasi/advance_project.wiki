@@ -1,6 +1,7 @@
 # Advance project
 ## educationalresourses
 ### insert
+### search
 ```javascript
 // Retrieve all resources
 router.get('/', (req, res) => {
@@ -22,9 +23,7 @@ router.get('/', (req, res) => {
         });
     });
 });
-# Advance project
-## educationalresourses
-### Search
+
 
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
