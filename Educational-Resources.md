@@ -22,14 +22,6 @@ router.get('/', (req, res) => {
 }
 console.log("Code block 1");
 
-## Python Code Example
-
-```python
-def hello_world():
-    print("Hello, World!")
-
-# Call the function
-hello_world()
 
 
 
