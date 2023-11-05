@@ -21,8 +21,7 @@ router.get('/', (req, res) => {
         });
     });
 }
-<!-- An empty line -->
-<!-- This empty line separates code blocks -->
+
 router.get('/', (req, res) => {
 
     const query = 'SELECT * FROM EducationalResources';
