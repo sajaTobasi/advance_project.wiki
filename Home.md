@@ -23,7 +23,7 @@ router.get('/', (req, res) => {
     });
 });
 ## Search
-```javascript
+
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
     pool.getConnection((err, connection) => {
