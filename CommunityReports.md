@@ -56,6 +56,8 @@ router.get('/', (req, res) => {
     });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/getall.jpg)
+***
 ## get reports by ReportID
 ```javascript
 router.get('/:ReportID', (req, res) => {
