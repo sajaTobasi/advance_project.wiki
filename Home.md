@@ -22,7 +22,6 @@ router.post('/', (req, res) => {
         });
     });
 });
-### search
 // Retrieve all resources
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
@@ -43,3 +42,5 @@ router.get('/', (req, res) => {
         });
     });
 });
+
+
