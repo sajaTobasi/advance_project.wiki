@@ -64,5 +64,5 @@
   
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete5.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/onescore.jpg)
 ***
