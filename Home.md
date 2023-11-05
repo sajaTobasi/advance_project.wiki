@@ -21,7 +21,7 @@ router.get('/', (req, res) => {
             res.json(result);
         });
     });
-});
+});```
 ### Search
 ```javascript
 router.get('/', (req, res) => {
