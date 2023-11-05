@@ -1,9 +1,9 @@
-our project is about EcoTrack: (Environmental Monitoring and Reporting Platform) so we created a number of tables to describe this operation and these tables is shown below :
+Our project is about EcoTrack (Environmental Monitoring and Reporting Platform), so we created a number of tables to describe this operation, and these tables are shown below:
 ***
 # CommunityReports
 | ReportID | UserID | ReportType | Description | ReportTime |
 |----------|----------|----------|-------------|------------|
-| Int | Int | Varchar(50) | Text | timestamp |
+| Int | Int | Varchar (50) | Text | timestamp |
 
 
 ***
@@ -28,7 +28,7 @@ our project is about EcoTrack: (Environmental Monitoring and Reporting Platform
 # Userprofiles
 | UserID  | Username | Email | Location | Interests | ContributionPoints | SustainabilityScoreID |
 |----------|----------|----------|-------------|------------|----------|----------|
-| Int | Varchar(50) | Varchar(100)| Varchar(100) | Varchar(255) | Int| Int |
+| Int | Varchar(50) | Varchar(100) | Varchar(100) | Varchar(255) | Int| Int |
 
 ***
 # EnviramentAlerts 
