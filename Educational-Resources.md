@@ -1,5 +1,4 @@
 
-
 ```javascript
 // insert
 router.get('/', (req, res) => {
@@ -22,6 +21,7 @@ router.get('/', (req, res) => {
     });
 }
 
+//search
 router.get('/', (req, res) => {
 
     const query = 'SELECT * FROM EducationalResources';
