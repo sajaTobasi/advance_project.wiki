@@ -29,3 +29,33 @@ router.get('/search', (req, res) => {
 });
 
 ``` *
+# Search by interest in user profile table
+```JavaScript
+router.get('/interest', (req, res) => {
+    const { Interests } = req.query;
+    const query = `
+        SELECT *
+        FROM userprofiles
+        WHERE Interests LIKE ? `;
+
+    pool.getConnection((err, connection) => {
+        if (err) {
+            console.log(err);
+            res.status(500).send('Internal Server Error');
+            return;
+        }
+
+        connection.query(query, [`%${Interests}%`], (err, rows) => {
+            connection.release();
+
+            if (err) {
+                console.log(err);
+                res.status(500).send('Internal Server Error');
+                return;
+            }
+
+            res.json(rows);
+        });
+    });
+});
+``` *
