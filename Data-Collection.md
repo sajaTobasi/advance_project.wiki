@@ -1,49 +1,4 @@
-##  Update by data_id
-```javascript
- router.put('/update/:id', async (req, res, next) => {
-    const { id } = req.params;
-    const dataToUpdate = req.body;
 
-  
-    const updateQuery = `
-      UPDATE datacollection
-      SET ? 
-      WHERE data_id = ?;
-    `;
-
-    pool.getConnection((err, connection) => {
-      if (err) throw err;
-      connection.query(updateQuery, [dataToUpdate, id], (err, rows) => {
-        connection.release();
-        if (err) {
-          console.log(err);
-          res.status(500).send('Internal Server Error');
-          return;
-        }
-
-        const selectQuery = `
-        SELECT * FROM datacollection 
-        WHERE data_id= ?;
-      `;
-      pool.getConnection((err, connection) => {
-        if (err) throw err;
-        connection.query(selectQuery, id, (err, rows) => {
-          connection.release();
-          if (err) {
-            console.log(err);
-            res.status(500).send('Internal Server Error');
-            return;
-          }
-          res.json(rows);
-        });
-      });
-
-       // res.json(rows);
-      });
-    });
-
-```
-***
 ## Search by user_id and resource_id and humidity 
 ```javascript
    router.get('/search', (req, res) => {
@@ -77,6 +32,9 @@
   
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/search.jpg)
+***
+
 ## Insert an DataCollection
 ```javascript
   router.post('/', (req, res) => {
@@ -137,6 +95,13 @@
   
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert1.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert2.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update2.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update3.jpg)
+***
+
+
 ## Get All DataCollection
 ```javascript
   router.get('/', (req, res) => {
@@ -165,6 +130,11 @@
 
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/gett.jpg)
+
+***
+
+
 ## Get one data by data_id
 ```javascript
   router.get('/:data_id', (req, res) => {
@@ -194,6 +164,11 @@
 
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/searchdata_id.jpg)
+
+***
+
+
 ## Get one data by user-id
 ```javascript
  router.get('/user/:user_id', (req, res) => {
@@ -241,6 +216,9 @@
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/searchuser_id.jpg)
+
+***
 ## Get one data by resource_id
 ```javascript
     router.get('/resource/:resource_id', (req, res) => {
@@ -269,7 +247,10 @@
       });
 ```
 ***
-## update one data by user-id
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/searchresource_id.jpg)
+
+***
+## update data by user-id
 ```javascript
       router.put('/:data_id', (req, res) => {
         const data_id = req.params.data_id;
@@ -342,6 +323,10 @@
     });
     
 ```
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/updatedataid.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update1.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update4.jpg)
 ***
 ## Delete data by user-id
 ```javascript
@@ -424,4 +409,9 @@
         
         });
 ```
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete1.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete2.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete3.jpg)
 ***
