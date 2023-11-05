@@ -21,8 +21,8 @@ router.post('/', (req, res) => {
             res.send(`Resource with ID: ${result.insertId} has been created.`);
         });
     });
-});
-// Retrieve all resources
+
+
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
     pool.getConnection((err, connection) => {
