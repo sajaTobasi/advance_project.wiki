@@ -22,7 +22,9 @@ router.get('/', (req, res) => {
         });
     });
 });
-## Search
+# Advance project
+## educationalresourses
+### Search
 
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
