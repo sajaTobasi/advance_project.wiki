@@ -16,7 +16,7 @@ datacollection Table connects to the userprofile table by UserID, which means th
 
 ***
 # SustainabilityScore
-| ReportID | UserID | ReportType |
+| UserID | TotalPoints | LastUpdate |
 |----------|----------|----------|
 | Int | Float | timestamp |
 
