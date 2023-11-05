@@ -1,5 +1,4 @@
 
-***
 
 ```javascript
 // insert
@@ -22,7 +21,8 @@ router.get('/', (req, res) => {
         });
     });
 }
-// Search
+
+
 router.get('/', (req, res) => {
 
     const query = 'SELECT * FROM EducationalResources';
