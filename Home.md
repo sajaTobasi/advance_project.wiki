@@ -23,6 +23,7 @@ SustainabilityScore Table connects to the userprofile table by UserID,  and it h
 
 ***
 # EducationalResources
+EducationalResources Table connects to the userprofile table by UserID and has the contents of the resources like shown in the table below:
 | ResourceID | UserID | Title | Category | Content| Link | PublicationDate |
 |----------|----------|----------|-------------|------------|----------|----------|
 | Int | Int | Varchar(255)| Varchar(50) | Text | Varchar(255)| timestamp |
