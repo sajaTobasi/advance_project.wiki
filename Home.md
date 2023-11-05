@@ -23,7 +23,7 @@ router.get('/', (req, res) => {
         });
     });
 });
-
+# search
 ```javascript
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
