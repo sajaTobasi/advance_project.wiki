@@ -32,6 +32,8 @@
 
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/allsearch.jpg)
+***
 ## Get SustainabilityScore by user-id
 ```javascript
     router.get('/score/:UserID', (req, res) => {
@@ -61,4 +63,6 @@
 
   
 ```
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete5.jpg)
 ***
