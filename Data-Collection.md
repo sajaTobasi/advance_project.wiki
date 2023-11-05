@@ -97,7 +97,7 @@
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert1.jpg)
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert2.jpg)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/inser2.jpg)
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update2.jpg)
 ***
