@@ -29,6 +29,8 @@ router.get('/search', (req, res) => {
 });
 ```
 ***
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/search.jpg) 
+***
 ## get all reports
 ```javascript
 router.get('/', (req, res) => {
@@ -86,6 +88,8 @@ router.get('/:ReportID', (req, res) => {
     });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/getbyid.jpg)
+***
 ## Get one report by user-id
 ```javascript
 router.get('/u/:UserID', (req, res) => {
@@ -113,6 +117,8 @@ router.get('/u/:UserID', (req, res) => {
     });
 });
 ```
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/getbyuserid.jpg)
 ***
 ## Insert an Report
 ```javascript
