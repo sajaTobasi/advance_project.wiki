@@ -1,11 +1,11 @@
-# Search for report
+# Search for user profile table by UserID or  Username
 ```JavaScript
 router.get('/search', (req, res) => {
-    const { UserID, ReportID } = req.query;
+    const { UserID, Username } = req.query;
     const query = `
         SELECT *
-        FROM communityreports
-        WHERE UserID LIKE ? AND ReportID LIKE ?`;
+        FROM userprofiles
+        WHERE UserID LIKE ? AND Username LIKE ?`;
 
     pool.getConnection((err, connection) => {
         if (err) {
@@ -14,7 +14,7 @@ router.get('/search', (req, res) => {
             return;
         }
 
-        connection.query(query, [`%${UserID}%`, `%${ReportID}%`], (err, rows) => {
+        connection.query(query, [`%${UserID}%`, `%${Username}%`], (err, rows) => {
             connection.release();
 
             if (err) {
