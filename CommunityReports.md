@@ -29,7 +29,7 @@ router.get('/search', (req, res) => {
 });
 ```
 ***
-![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/search.jpg) 
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/searchh.jpg) 
 ***
 ## get all reports
 ```javascript
@@ -179,6 +179,12 @@ router.delete('/:ReportID', (req, res) => {
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/deletebyreportid.jpg)
+
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/dataafterdeleteuser.jp)
+
+***
 ## delete one data by UserID
 ```javascript
 router.delete('/d/:UserID', (req, res) => {
@@ -207,6 +213,10 @@ router.delete('/d/:UserID', (req, res) => {
     });
 });
 ```
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/deletebyuserid.jpg)
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/dataafterdeleteuser.jpg)
 ***
 ## update data by ReportID
 ```javascript
@@ -238,6 +248,10 @@ router.put('/:ReportID', (req, res) => {
     });
 });
 ```
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/updatethreeinfo.jpg)
+***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/dataafterupdate.jpg)
 ***
 ## update any data by ReportID
 ```javascript
@@ -283,3 +297,6 @@ router.put('/up/:id', async (req, res, next) => {
     });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/updateone.jpg)
+***
+
