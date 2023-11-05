@@ -22,7 +22,7 @@ router.get('/', (req, res) => {
             res.json(result);
         });
     });
-});
+});```javascript
 # search
 ```javascript
 router.get('/', (req, res) => {
