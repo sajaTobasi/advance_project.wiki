@@ -140,7 +140,8 @@ router.post('/', (req, res) => {
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert.jpg)
 ***
-
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/tableafterinser.jpg)
+***
 ## delete one data by ReportID
 ```javascript
 router.delete('/:ReportID', (req, res) => {
