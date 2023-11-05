@@ -1,7 +1,7 @@
 # advance project
 ## 
-### delet
-...
+### dele
+```
 router.get('/', (req, res) => {
     const query = 'SELECT * FROM EducationalResources';
     pool.getConnection((err, connection) => {
