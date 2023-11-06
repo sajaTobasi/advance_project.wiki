@@ -29,7 +29,7 @@ router.get('/search', (req, res) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_search.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-search.png)
 ## get all alarts
 ```JavaScript
 router.get('/', (req, res) => {
@@ -58,6 +58,7 @@ router.get('/', (req, res) => {
     });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-get.png)
 ## get alart by AlertID
 ```JavaScript
 router.get('/:AlertID', (req, res) => {
@@ -86,6 +87,7 @@ router.get('/:AlertID', (req, res) => {
     });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-getbyalartid.png)
 ## Get alart by UserID
 ```JavaScript
 router.get('/u/:UserID', (req, res) => {
@@ -114,6 +116,7 @@ router.get('/u/:UserID', (req, res) => {
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-getByUserid.png)
 ## Insert an alart
 ```JavaScript
 router.post('/', (req, res) => {
@@ -140,6 +143,8 @@ router.post('/', (req, res) => {
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-insert.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-insert1.png)
 ## delete one data by AlertID
 ```JavaScript
 router.delete('/:AlertID', (req, res) => {
@@ -169,6 +174,8 @@ router.delete('/:AlertID', (req, res) => {
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-deletByAlartid.png)
+
 ## delete one data by UserID
 ```JavaScript
 router.delete('/d/:UserID', (req, res) => {
@@ -199,6 +206,8 @@ router.delete('/d/:UserID', (req, res) => {
 
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-deletByUserid.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-deletByUserid1.png)
 ## update data by AlertID
 ```JavaScript
 router.put('/:AlertID', (req, res) => {
@@ -230,6 +239,8 @@ router.put('/:AlertID', (req, res) => {
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-update.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-update1.png)
 ## update any data by AlertID
 ```JavaScript
 router.put('/up/:id', async (req, res, next) => {
