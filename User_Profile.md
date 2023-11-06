@@ -63,3 +63,30 @@ router.get('/interest', (req, res) => {
 ``` 
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_interest.png)
+## Get all user
+```JavaScript
+router.get('/', (req, res) => {
+    const query = 'SELECT * FROM userprofiles';
+
+    pool.getConnection((err, connection) => {
+        if (err) {
+        console.log(err);
+        res.status(500).send('Internal Server Error');
+        return;
+        }
+
+        connection.query(query, [], (err, result) => {
+        connection.release();
+
+        if (err) {
+            console.log(err);
+            res.status(500).send('Internal Server Error');
+            return;
+        }
+
+        res.json(result);
+        });
+    });
+    });
+```
+***
