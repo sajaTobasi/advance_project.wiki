@@ -90,3 +90,4 @@ router.get('/', (req, res) => {
     });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_get.png)
