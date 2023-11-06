@@ -1,4 +1,4 @@
-## Search for user profile table by UserID or  Username
+## Search for user profile table by UserID and  Username
 ```JavaScript
 router.get('/search', (req, res) => {
     const { UserID, Username } = req.query;
