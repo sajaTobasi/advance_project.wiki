@@ -91,7 +91,7 @@ router.get('/', (req, res) => {
 ```
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_get.png)
-## Get user by usertID
+## Get user by userID
 ```JavaScript
 router.get('/:userID', (req, res) => {
     const userID = req.params.userID;
@@ -117,5 +117,91 @@ router.get('/:userID', (req, res) => {
         });
     });
     });
+```
+***
+## ;;;;;;;;
+```JavaScript
+router.post('/', (req, res) => {
+    const { Username , Email, Location ,Interests,ContributionPoints,SustainabilityScoreID} = req.body;
+    const query = 'INSERT INTO userprofiles (Username , Email, Location,Interests,ContributionPoints,SustainabilityScoreID) VALUES (?, ?, ?,? ,? , ?)';
+    pool.getConnection((err, connection) => {
+    if (err) {
+        console.log(err);
+        res.status(500).send('Internal Server Error');
+        return;
+    }
+    connection.query(query, [Username, Email, Location,Interests,ContributionPoints,SustainabilityScoreID], (err, result) => {
+        connection.release();
+
+        if (err) {
+        console.log(err);
+        res.status(500).send('Internal Server Error');
+        return;
+        }
+
+        res.send(`Application with ID: ${result.insertId} has been submitted.`);
+    });
+    });
+});
+```
+***
+## ;;;;;;;;
+```JavaScript
+router.delete('/:UserID', (req, res) => {
+    const UserID = req.params.UserID;
+    const query = 'DELETE FROM userprofiles WHERE UserID = ?';
+
+    pool.getConnection((err, connection) => {
+    if (err) {
+        console.log(err);
+        res.status(500).send('Internal Server Error');
+        return;
+    }
+
+    connection.query(query, [UserID], (err, result) => {
+        connection.release();
+
+        if (err) {
+        console.log(err);
+        res.status(500).send('Internal Server Error');
+        return;
+        }
+
+        res.status(200);
+        res.json(result);
+    });
+    });
+});
+```
+***
+## ;;;;;;;;
+```JavaScript
+router.put('/:UserID', (req, res) => {
+    const UserID = req.params.UserID;
+    const { Username, Email, Location,Interests,ContributionPoints,SustainabilityScoreID} = req.body;
+    
+    const query = 'UPDATE userprofiles SET Username = ?, Email = ?, Location = ? ,Interests = ?,ContributionPoints = ?,SustainabilityScoreID = ? WHERE UserID = ?';
+
+    pool.getConnection((err, connection) => {
+        if (err) {
+            console.log(err);
+            res.status(500).send('Internal Server Error');
+            return;
+        }
+
+        connection.query(query, [Username, Email, Location, Interests,ContributionPoints,SustainabilityScoreID,UserID], (err, result) => {
+            connection.release();
+
+            if (err) {
+                console.log(err);
+                res.status(500).send('Internal Server Error');
+                return;
+            }
+
+            res.status(200);
+            res.json(result);
+        });
+    });
+});
 ```
 ***
