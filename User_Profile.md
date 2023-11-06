@@ -144,10 +144,11 @@ router.post('/', (req, res) => {
     });
     });
 });
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert1.png)
+
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert1.png)
 ## delete one data by UserID
 ```JavaScript
 router.delete('/:UserID', (req, res) => {
