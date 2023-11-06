@@ -1,4 +1,4 @@
-# Search for user profile table by UserID or  Username
+## Search for user profile table by UserID or  Username
 ```JavaScript
 router.get('/search', (req, res) => {
     const { UserID, Username } = req.query;
@@ -30,8 +30,8 @@ router.get('/search', (req, res) => {
 
 ```
 ***
-
-# Search by interest in user profile table
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_search.png)
+## Search by interest in user profile table
 ```JavaScript
 router.get('/interest', (req, res) => {
     const { Interests } = req.query;
