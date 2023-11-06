@@ -207,7 +207,8 @@ router.put('/:UserID', (req, res) => {
         });
     });
 });
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete1.png)
+
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete1.png)
