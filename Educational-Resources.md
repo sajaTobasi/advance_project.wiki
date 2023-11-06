@@ -24,7 +24,7 @@ router.post('/', (req, res) => {
 });
 ```
 ***
-![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/deleteresours.PNG) 
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/insertresours.PNG) 
 
 ***
 
@@ -55,6 +55,10 @@ router.get('/', (req, res) => {
 });
 ```
 ***
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/getresours.PNG)
+
+***
+ 
 # Get Resource by ID
 ```javascript
 
@@ -81,6 +85,10 @@ router.get('/:ResourceID', (req, res) => {
 });
 ```
 ***
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/getresoursbyid.PNG) 
+
+***
+
 #  Update Resource by ID
 ```javascript
 
@@ -109,6 +117,10 @@ router.put('/:ResourceID', (req, res) => {
 });
 ```
 ***
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/updateresours.PNG) 
+
+***
+
 # Delete Resource by ID
 ```javascript
   
@@ -133,5 +145,8 @@ router.delete('/:ResourceID', (req, res) => {
     });
     });
 });
+```
+***
 
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/deleteresours.PNG) 
 
