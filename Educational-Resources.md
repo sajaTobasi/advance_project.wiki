@@ -24,7 +24,7 @@ router.post('/', (req, res) => {
 });
 ```
 ***
-![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/deleteresours.jpg) 
+![Image 1](https://github.com/sajaTobasi/advance_project/blob/main/img/deleteresours.PNG) 
 
 ***
 
