@@ -62,4 +62,4 @@ router.get('/interest', (req, res) => {
 });
 ``` 
 ***
-![interest](C:\Users\hp\OneDrive\Pictures\Screenshots)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_interest.png)
