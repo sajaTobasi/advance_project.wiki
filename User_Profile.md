@@ -119,7 +119,8 @@ router.get('/:userID', (req, res) => {
     });
 ```
 ***
-## ;;;;;;;;
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_getuserid.png)
+## Insert an user
 ```JavaScript
 router.post('/', (req, res) => {
     const { Username , Email, Location ,Interests,ContributionPoints,SustainabilityScoreID} = req.body;
@@ -143,9 +144,11 @@ router.post('/', (req, res) => {
     });
     });
 });
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert1.png)
 ```
 ***
-## ;;;;;;;;
+## delete one data by UserID
 ```JavaScript
 router.delete('/:UserID', (req, res) => {
     const UserID = req.params.UserID;
@@ -174,7 +177,8 @@ router.delete('/:UserID', (req, res) => {
 });
 ```
 ***
-## ;;;;;;;;
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_delet.png)
+## update data by UserID
 ```JavaScript
 router.put('/:UserID', (req, res) => {
     const UserID = req.params.UserID;
@@ -203,5 +207,7 @@ router.put('/:UserID', (req, res) => {
         });
     });
 });
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete1.png)
 ```
 ***
