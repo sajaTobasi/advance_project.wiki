@@ -264,7 +264,7 @@ router.put('/up/:id', async (req, res, next) => {
         }
 
         const selectQuery = `
-        SELECT * FROM cenvironmentalalerts 
+        SELECT * FROM environmentalalerts 
         WHERE AlertID= ?;
     `;
     pool.getConnection((err, connection) => {
@@ -288,3 +288,5 @@ router.put('/up/:id', async (req, res, next) => {
 });
 ```
 ***
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/ff.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/fff.png)
