@@ -50,10 +50,16 @@ module.exports = login;
 
 ```
 ***
-At first the user will try to login if the user enter the username or the password is wrong thin it will tell you Please Login
-
+At first, the user will try to login If the user enter the username or password wrong, it will tell you Please Login
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/loginnot.jpg)
+***
+When it Enter the username and the password, it will give it all his information
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/longsucces.jpg)
 ***
-
-
+The only thing that anyone not longged in Can do is search and get the data from datacollection table
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/l2.jpg)
+***
+Like we said before, everything other than searching for or getting data from datacollection table will ask you to Please Login .
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/l1.jpg)
+***
 
