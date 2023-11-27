@@ -31,9 +31,9 @@ EducationalResources Table connects to the userprofile table by UserID and has t
 ***
 # Userprofiles
 The Userprofiles Table is the main table in the project everything the user does will make changes all over the tables
-| UserID  | Username | Email | Location | Interests | ContributionPoints | SustainabilityScoreID |
-|----------|----------|----------|-------------|------------|----------|----------|
-| Int | Varchar(50) | Varchar(100) | Varchar(100) | Varchar(255) | Int| Int |
+| UserID  | Username | Email | Location | Interests | ContributionPoints | SustainabilityScoreID | password |
+|----------|----------|----------|-------------|------------|----------|----------|-----------|
+| Int | Varchar(50) | Varchar(100) | Varchar(100) | Varchar(255) | Int| Int |varchar(100)|
 
 ***
 # EnviramentAlerts 
