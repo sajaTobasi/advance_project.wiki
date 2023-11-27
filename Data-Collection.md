@@ -1,3 +1,14 @@
+## Login test Function 
+```javascript
+const authenticateUser = (req, res, next) => {
+    if (req.session.isAuthenticated) {
+      return next();
+    } else {
+      res.status(401).send('Please login');
+    }
+  };
+```
+***
 
 ## Search by user_id and resource_id and humidity 
 ```javascript
@@ -37,7 +48,7 @@
 
 ## Insert an DataCollection
 ```javascript
-  router.post('/', (req, res) => {
+  router.post('/',authenticateUser,(req, res) => {
     const { user_id, resource_id, airquality, temperature, humidity, waterquality, biodiversitymetrics } = req.body;
     const query = 'INSERT INTO datacollection (user_id, resource_id, airquality, temperature, humidity, waterquality, biodiversitymetrics,total) VALUES (?, ?, ?,?, ?, ?, ?, ?)';
     const sustainabilityScoreQuery = `
@@ -255,7 +266,7 @@
 ***
 ## update data by user-id
 ```javascript
-      router.put('/:data_id', (req, res) => {
+      router.put('/:data_id',authenticateUser, (req, res) => {
         const data_id = req.params.data_id;
         const {airquality, temperature, humidity, waterquality, biodiversitymetrics,user_id } = req.body;
         const query1 = 'SELECT total, user_id FROM datacollection WHERE data_id = ?';
@@ -335,7 +346,7 @@
 ***
 ## Delete data by user-id
 ```javascript
-      router.delete('/:data_id', (req, res) => {
+      router.delete('/:data_id',authenticateUser, (req, res) => {
         const data_id = req.params.data_id;
         const query = 'DELETE FROM datacollection WHERE data_id = ?';
         const query1 = 'SELECT total, user_id FROM datacollection WHERE data_id = ?';
