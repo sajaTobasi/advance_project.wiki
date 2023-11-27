@@ -19,10 +19,38 @@ const login = (pool) => {
         return;
       }
 
+      connection.query(query, [Username, passward], (err, rows) => {
+        connection.release();
+
+        if (err) {
+          console.log(err);
+          res.status(500).send('Internal Server Error');
+          return;
+        }
+
+        if (!rows || rows.length === 0) {
+          req.session.isAuthenticated = false;
+          res.status(404).send('Please Login');
+          return;
+        }
+
+        if (Username === rows[0].Username) {
+          req.session.isAuthenticated = true;
+        }
+
+        res.json(rows);
+      });
+    });
+  });
+
+  return router;
+};
+
+module.exports = login;
+
 ```
 ***
-at first the user will try to login if the user enter the username or the password is wrong thin it will tell you Please Login
-***
+At first the user will try to login if the user enter the username or the password is wrong thin it will tell you Please Login
 
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/longsucces.jpg)
 ***
