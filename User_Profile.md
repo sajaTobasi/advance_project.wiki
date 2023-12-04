@@ -152,10 +152,9 @@ router.put('/pass/:UserID', (req, res) => {
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass2.png)
-***
-##Login after changing the Password
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass1.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass2.jpg)
+Login after changing the Password
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass1.jpg)
 ## delete one data by UserID
 ```JavaScript
 router.delete('/:UserID', (req, res) => {
