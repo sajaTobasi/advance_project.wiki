@@ -120,35 +120,42 @@ router.get('/:userID', (req, res) => {
 ```
 ***
 ![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_getuserid.png)
-## Insert an user
+## change password
 ```JavaScript
-router.post('/', (req, res) => {
-    const { Username , Email, Location ,Interests,ContributionPoints,SustainabilityScoreID} = req.body;
-    const query = 'INSERT INTO userprofiles (Username , Email, Location,Interests,ContributionPoints,SustainabilityScoreID) VALUES (?, ?, ?,? ,? , ?)';
-    pool.getConnection((err, connection) => {
-    if (err) {
-        console.log(err);
-        res.status(500).send('Internal Server Error');
-        return;
-    }
-    connection.query(query, [Username, Email, Location,Interests,ContributionPoints,SustainabilityScoreID], (err, result) => {
-        connection.release();
+router.put('/pass/:UserID', (req, res) => {
+    const UserID = req.params.UserID;
+    const {passward} = req.body;
+    
+    const query = 'UPDATE userprofiles SET passward = ? WHERE UserID = ?';
 
+    pool.getConnection((err, connection) => {
         if (err) {
-        console.log(err);
-        res.status(500).send('Internal Server Error');
-        return;
+            console.log(err);
+            res.status(500).send('Internal Server Error');
+            return;
         }
 
-        res.send(`Application with ID: ${result.insertId} has been submitted.`);
-    });
+        connection.query(query, [passward,UserID], (err, result) => {
+            connection.release();
+
+            if (err) {
+                console.log(err);
+                res.status(500).send('Internal Server Error');
+                return;
+            }
+
+            res.status(200);
+            res.json("Done");
+        });
     });
 });
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_insert1.png)
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass2.png)
+***
+##Login after changing the Password
+![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass1.png)
 ## delete one data by UserID
 ```JavaScript
 router.delete('/:UserID', (req, res) => {
