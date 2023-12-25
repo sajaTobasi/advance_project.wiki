@@ -1,4 +1,4 @@
-## SMS Massege Sender
+## SMS Massege Sender using Twilio External API
 ```JavaScript
 function sendSMSAlert(toPhoneNumber, alertMessage) {
     const accountSid = 'AC054f715ee37662266a654e72744b3d09'; // Replace with your Twilio Account SID
