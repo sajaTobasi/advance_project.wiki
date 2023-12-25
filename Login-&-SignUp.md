@@ -70,15 +70,15 @@ const { Router } = require('express');
 const signup = (pool) => {
 const router = Router();
 router.post('/', (req, res) => {
-    const { Username , Email, Location ,Interests,ContributionPoints,SustainabilityScoreID,passward} = req.body;
-    const query = 'INSERT INTO userprofiles (Username , Email, Location,Interests,ContributionPoints,SustainabilityScoreID,passward) VALUES (?,?,?,?,?,?,?)';
+    const { Username , Email, Location ,Interests,ContributionPoints,passward} = req.body;
+    const query = 'INSERT INTO userprofiles (Username , Email, Location,Interests,ContributionPoints,passward) VALUES (?,?,?,?,?,?)';
     pool.getConnection((err, connection) => {
     if (err) {
         console.log(err);
         res.status(500).send('Internal Server Error');
         return;
     }
-    connection.query(query, [Username, Email, Location,Interests,ContributionPoints,SustainabilityScoreID,passward], (err, result) => {
+    connection.query(query, [Username, Email, Location,Interests,ContributionPoints,passward], (err, result) => {
         connection.release();
 
         if (err) {
@@ -98,5 +98,4 @@ module.exports = signup;
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass3.jpg)
 
