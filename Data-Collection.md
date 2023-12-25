@@ -43,8 +43,7 @@ const authenticateUser = (req, res, next) => {
   
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/search.jpg)
-***
+
 
 ## Insert an DataCollection
 ```javascript
@@ -106,15 +105,6 @@ const authenticateUser = (req, res, next) => {
   
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/insert1.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/inser2.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update2.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update3.jpg)
-***
-
 
 ## Get All DataCollection
 ```javascript
@@ -143,9 +133,6 @@ const authenticateUser = (req, res, next) => {
   });
 
 ```
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/gett.jpg)
-
 ***
 
 
@@ -177,9 +164,6 @@ const authenticateUser = (req, res, next) => {
   });
 
 ```
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/searchdata_id.jpg)
-
 ***
 
 
@@ -230,9 +214,6 @@ const authenticateUser = (req, res, next) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/searchuser_id.jpg)
-
-***
 ## Get one data by resource_id
 ```javascript
     router.get('/resource/:resource_id', (req, res) => {
@@ -260,9 +241,6 @@ const authenticateUser = (req, res, next) => {
         });
       });
 ```
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/searchresource_id.jpg)
-
 ***
 ## update data by user-id
 ```javascript
@@ -337,12 +315,6 @@ const authenticateUser = (req, res, next) => {
     });
     
 ```
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/updatedataid.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update1.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/update4.jpg)
 ***
 ## Delete data by user-id
 ```javascript
@@ -425,12 +397,4 @@ const authenticateUser = (req, res, next) => {
         
         });
 ```
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete1.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete2.jpg)
-***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/delete3.jpg)
 ***
