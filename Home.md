@@ -13,9 +13,9 @@ Our project is about EcoTrack (Environmental Monitoring and Reporting Platform)
 ***
 # datacollection
 datacollection Table connects to the userprofile table by UserID, which means that only the user can add data and also connect to the EducationalResources table by ResorceID to make sure when the user adds data this data has resources
-| data_id | user_id| resource_id | airquality | temperature | humidity | waterquality | biodiversitymetrics | submissiontime | total |
+| data_id | user_id| resource_id | wind_speed | temperature | humidity | wind_deg | pressure | timestamp  | city |
 |----------|----------|----------|-------------|------------|----------|----------|----------|-------------|-----------|
-| Int | Int | Int | Float | Float | Float | Float | Float | timestamp |Float|
+| Int | Int | Int | Float | Float | Float | Float | Float | timestamp |Varchar (100)|
 
 ***
 # SustainabilityScore
