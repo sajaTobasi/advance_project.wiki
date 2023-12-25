@@ -47,9 +47,14 @@ const authenticateUser = (req, res, next) => {
 
 ## Insert an DataCollection
 ```javascript
-  router.post('/',authenticateUser,(req, res) => {
-    const { user_id, resource_id, airquality, temperature, humidity, waterquality, biodiversitymetrics } = req.body;
-    const query = 'INSERT INTO datacollection (user_id, resource_id, airquality, temperature, humidity, waterquality, biodiversitymetrics,total) VALUES (?, ?, ?,?, ?, ?, ?, ?)';
+  router.post('/', authenticateUser,(req, res) => {
+
+    const { user_id, resource_id,city,temperature, humidity,wind_speed,wind_deg,pressure } = req.body;
+    const query = 'INSERT INTO datacollection (user_id, resource_id, city,temperature, humidity, wind_speed, wind_deg, pressure,timestamp) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())';
+   // const query = 'INSERT INTO weather_data (city,temperature, humidity, wind_speed, wind_deg, pressure,timestamp) VALUES (?, ?, ?, ?, ?, ?, NOW())';
+   // const values = [weatherData.city,weatherData.temperature, weatherData.humidity,weatherData.wind_speed,weatherData.wind_deg,weatherData.pressure];
+  
+
     const sustainabilityScoreQuery = `
       UPDATE SustainabilityScore ss
       SET TotalPoints = COALESCE(?, 0) + COALESCE(ss.TotalPoints, 0)
@@ -67,9 +72,9 @@ const authenticateUser = (req, res, next) => {
         res.status(500).send('Internal Server Error 1');
         return;
       }
-      const total = airquality + temperature + humidity + waterquality + biodiversitymetrics;
+    //  const total = airquality + temperature + humidity + waterquality + biodiversitymetrics;
       const one=1;
-      connection.query(query, [user_id, resource_id, airquality, temperature, humidity, waterquality, biodiversitymetrics,total], (err, result) => {
+      connection.query(query, [user_id, resource_id,city,temperature, humidity,wind_speed,wind_deg,pressure], (err, result) => {
         connection.release();
   
         if (err) {
@@ -80,7 +85,7 @@ const authenticateUser = (req, res, next) => {
         
         
         
-        connection.query(sustainabilityScoreQuery, [total, user_id], (err) => {
+        connection.query(sustainabilityScoreQuery, [one, user_id], (err) => {
           if (err) {
             connection.rollback(() => {
               console.log(err);
@@ -97,7 +102,7 @@ const authenticateUser = (req, res, next) => {
                       return;
                     }});
   
-          res.json({ result: total, message: `Data with ID: ${result.insertId} has been submitted.` });
+          res.json({ message: `Data with ID: ${result.insertId} has been submitted.` });
         });
       });
     });
@@ -244,16 +249,16 @@ const authenticateUser = (req, res, next) => {
 ***
 ## update data by user-id
 ```javascript
-      router.put('/:data_id',authenticateUser, (req, res) => {
+     router.put('/:data_id', authenticateUser, (req, res) => {
         const data_id = req.params.data_id;
-        const {airquality, temperature, humidity, waterquality, biodiversitymetrics,user_id } = req.body;
-        const query1 = 'SELECT total, user_id FROM datacollection WHERE data_id = ?';
-        const query = 'UPDATE datacollection SET airquality = ?, temperature = ?, humidity = ?, waterquality = ?, biodiversitymetrics = ?, total = ? WHERE data_id = ?';
-        const sustainabilityScoreQuery = `
+        const {city,temperature, humidity, wind_speed, wind_deg, pressure,user_id } = req.body;
+        //const query1 = 'SELECT total, user_id FROM datacollection WHERE data_id = ?';
+        const query = 'UPDATE datacollection SET city = ?, temperature = ?, humidity = ?, wind_speed = ?, wind_deg = ?, pressure = ? , timestamp = NOW() WHERE data_id = ?';
+        /*const sustainabilityScoreQuery = `
         UPDATE SustainabilityScore ss
         SET TotalPoints = COALESCE(?, 0) + COALESCE(ss.TotalPoints, 0)
         WHERE ss.UserID = ?;
-      `;
+      `;*/
 
         pool.getConnection((err, connection) => {
             if (err) {
@@ -261,7 +266,7 @@ const authenticateUser = (req, res, next) => {
                 res.status(500).send('Internal Server Error1');
                 return;
             }
-            connection.query(query1, [data_id], (err, ret) => {
+           /* connection.query(query1, [data_id], (err, ret) => {
         
               if (err) {
                 console.log(err);
@@ -271,21 +276,21 @@ const authenticateUser = (req, res, next) => {
         
               if (ret.length === 0) {
                 res.status(404).send('Data not found');
-              } else {
-                const total=airquality+ temperature+ humidity+ waterquality+ biodiversitymetrics;
-            connection.query(query, [ airquality, temperature, humidity, waterquality, biodiversitymetrics,total ,data_id], (err, result) => {
+              } else {*/
+               // const total=airquality+ temperature+ humidity+ waterquality+ biodiversitymetrics;
+            connection.query(query, [ city,temperature, humidity, wind_speed, wind_deg, pressure,data_id], (err, result) => {
               
                 if (err) {
                     console.log(err);
                     res.status(500).send('Internal Server Error3');
                     return;
                 }
-                console.log(total);
+               /* console.log(total);
                 console.log(ret[0].total);
                 const i =  total -  ret[0].total;
-                console.log(i);
+                console.log(i);*/
 
-                connection.query(sustainabilityScoreQuery, [i, ret[0].user_id], (err) => {
+               /* connection.query(sustainabilityScoreQuery, [i, ret[0].user_id], (err) => {
                   if (err) {
                     connection.rollback(() => {
                       console.log(err);
@@ -306,11 +311,11 @@ const authenticateUser = (req, res, next) => {
                     // If there are no errors, the transaction is committed, and the update is complete
                     res.json({ result: i, message: `Data with ID: ${result.insertId} has been submitted.` });
                   });
+                });*/
+                res.json({  message: `Data with ID: has been submitted.` });
                 });
-                
-                });
-        }
-      }); 
+     //   }
+     // }); 
         });
     });
     
@@ -318,10 +323,11 @@ const authenticateUser = (req, res, next) => {
 ***
 ## Delete data by user-id
 ```javascript
-      router.delete('/:data_id',authenticateUser, (req, res) => {
+           router.delete('/:data_id', authenticateUser, (req, res) => {
+
         const data_id = req.params.data_id;
         const query = 'DELETE FROM datacollection WHERE data_id = ?';
-        const query1 = 'SELECT total, user_id FROM datacollection WHERE data_id = ?';
+        const query1 = 'SELECT user_id FROM datacollection WHERE data_id = ?';
         const sustainabilityScoreQuery = `
         UPDATE SustainabilityScore ss
         SET TotalPoints = COALESCE(?, 0) + COALESCE(ss.TotalPoints, 0)
@@ -350,10 +356,10 @@ const authenticateUser = (req, res, next) => {
             if (ret.length === 0) {
               res.status(404).send('Data not found');
             } else {
-              const i = 0-ret[0].total;
+              //const i = 0-ret[0].total;
               const one = 0-1;
              // console.log(i);
-              connection.query(sustainabilityScoreQuery, [i, ret[0].user_id], (err) => {
+              connection.query(sustainabilityScoreQuery, [one, ret[0].user_id], (err) => {
                 if (err) {
                   connection.rollback(() => {
                     console.log(err);
@@ -395,6 +401,52 @@ const authenticateUser = (req, res, next) => {
         }}
       )});
         
+    });
+```
+***
+## Update any data by data_id
+```javascript
+ router.put('/update/:id',authenticateUser, async (req, res, next) => {
+    const { id } = req.params;
+    const dataToUpdate = req.body;
+
+  
+    const updateQuery = `
+      UPDATE datacollection
+      SET ? 
+      WHERE data_id = ?;
+    `;
+
+    pool.getConnection((err, connection) => {
+      if (err) throw err;
+      connection.query(updateQuery, [dataToUpdate, id], (err, rows) => {
+        connection.release();
+        if (err) {
+          console.log(err);
+          res.status(500).send('Internal Server Error');
+          return;
+        }
+
+        const selectQuery = `
+        SELECT * FROM datacollection 
+        WHERE data_id= ?;
+      `;
+      pool.getConnection((err, connection) => {
+        if (err) throw err;
+        connection.query(selectQuery, id, (err, rows) => {
+          connection.release();
+          if (err) {
+            console.log(err);
+            res.status(500).send('Internal Server Error');
+            return;
+          }
+          res.json(rows);
         });
+      });
+
+       // res.json(rows);
+      });
+    });
+  });
 ```
 ***
