@@ -18,6 +18,8 @@ function sendSMSAlert(toPhoneNumber, alertMessage) {
 }
 ```
 ***
+![sms](https://github.com/sajaTobasi/advance_project/blob/main/img/sms.jpg)
+***
 ## Search for environment alart table
 ```JavaScript
 router.get('/search', (req, res) => {
