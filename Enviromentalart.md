@@ -1,3 +1,23 @@
+## SMS Massege Sender
+```JavaScript
+function sendSMSAlert(toPhoneNumber, alertMessage) {
+    const accountSid = 'AC054f715ee37662266a654e72744b3d09'; // Replace with your Twilio Account SID
+    const authToken = '5c3bc67bde19206edf1dd2da904773da';   // Replace with your Twilio Auth Token
+    const twilioPhoneNumber = '+16572372426'; // Replace with your Twilio Phone Number
+
+    const client = twilio(accountSid, authToken);
+
+    client.messages
+    .create({
+        body: alertMessage,
+        from: twilioPhoneNumber,
+        to: toPhoneNumber,
+    })
+    .then((message) => console.log(`SMS sent: ${message.sid}`))
+    .catch((error) => console.error(`Error sending SMS: ${error.message}`));
+}
+```
+***
 ## Search for environment alart table
 ```JavaScript
 router.get('/search', (req, res) => {
@@ -29,7 +49,6 @@ router.get('/search', (req, res) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-search.png)
 ## get all alarts
 ```JavaScript
 router.get('/', (req, res) => {
@@ -58,7 +77,7 @@ router.get('/', (req, res) => {
     });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-get.png)
+
 ## get alart by AlertID
 ```JavaScript
 router.get('/:AlertID', (req, res) => {
@@ -87,7 +106,6 @@ router.get('/:AlertID', (req, res) => {
     });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-getbyalartid.png)
 ## Get alart by UserID
 ```JavaScript
 router.get('/u/:UserID', (req, res) => {
@@ -116,11 +134,10 @@ router.get('/u/:UserID', (req, res) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-getByUserid.png)
 ## Insert an alart
 ```JavaScript
 router.post('/', (req, res) => {
-    const { UserID , AlertMessage, Threshold ,Triggered_At} = req.body;
+    const { UserID , AlertMessage, Threshold ,Triggered_At,toPhone} = req.body;
     const query = 'INSERT INTO environmentalalerts (UserID , AlertMessage, Threshold,Triggered_At) VALUES (?, ?, ?, ?)';
     pool.getConnection((err, connection) => {
     if (err) {
@@ -136,15 +153,17 @@ router.post('/', (req, res) => {
         res.status(500).send('Internal Server Error');
         return;
         }
-
+       // const PhoneNumber= "0599528307";
+   // const toPhoneNumber="+970598534487";
+        sendSMSAlert(toPhone, `alert: ${AlertMessage}`);
+      //  res.send(Application with ID: ${result.insertId} has been submitted.);
         res.send(`Application with ID: ${result.insertId} has been submitted.`);
     });
     });
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-insert.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-insert1.png)
+
 ## delete one data by AlertID
 ```JavaScript
 router.delete('/:AlertID', (req, res) => {
@@ -174,7 +193,6 @@ router.delete('/:AlertID', (req, res) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-deletByAlartid.png)
 
 ## delete one data by UserID
 ```JavaScript
@@ -206,8 +224,6 @@ router.delete('/d/:UserID', (req, res) => {
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-deletByUserid.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-deletByUserid1.png)
 ## update data by AlertID
 ```JavaScript
 router.put('/:AlertID', (req, res) => {
@@ -239,8 +255,6 @@ router.put('/:AlertID', (req, res) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-update.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/a-update1.png)
 ## update any data by AlertID
 ```JavaScript
 router.put('/up/:id', async (req, res, next) => {
@@ -288,5 +302,3 @@ router.put('/up/:id', async (req, res, next) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/ff.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/fff.png)
