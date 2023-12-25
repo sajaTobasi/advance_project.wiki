@@ -30,7 +30,6 @@ router.get('/search', (req, res) => {
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_search.png)
 ## Search by interest in user profile table
 ```JavaScript
 router.get('/interest', (req, res) => {
@@ -62,7 +61,6 @@ router.get('/interest', (req, res) => {
 });
 ``` 
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_interest.png)
 ## Get all user
 ```JavaScript
 router.get('/', (req, res) => {
@@ -90,7 +88,6 @@ router.get('/', (req, res) => {
     });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_get.png)
 ## Get user by userID
 ```JavaScript
 router.get('/:userID', (req, res) => {
@@ -119,7 +116,6 @@ router.get('/:userID', (req, res) => {
     });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_getuserid.png)
 ## change password
 ```JavaScript
 router.put('/pass/:UserID', (req, res) => {
@@ -152,7 +148,6 @@ router.put('/pass/:UserID', (req, res) => {
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/pass2.jpg)
 
 ## delete one data by UserID
 ```JavaScript
@@ -183,7 +178,6 @@ router.delete('/:UserID', (req, res) => {
 });
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_delet.png)
 ## update data by UserID
 ```JavaScript
 router.put('/:UserID', (req, res) => {
@@ -216,5 +210,3 @@ router.put('/:UserID', (req, res) => {
 
 ```
 ***
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete.png)
-![insert](https://github.com/sajaTobasi/advance_project/blob/main/img/s_updete1.png)
