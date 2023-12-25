@@ -1,5 +1,5 @@
 ## Get Weather Data From OpenWeather External API
-```javascript
+```Javascript
 const weather = (db) => {
   const router = Router();
   const apiUrl = 'https://api.openweathermap.org/data/2.5/weather?id=524901&appid=8e022b77674a4e095818d802963da9ba';
